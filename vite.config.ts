@@ -78,4 +78,5 @@ export default defineConfig({
         cssCodeSplit: true,
         cssMinify: true,
     },
+    base: '/recipe-page/',
 })
