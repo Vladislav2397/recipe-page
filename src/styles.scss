@@ -50,7 +50,10 @@ body {
     font-family: $font-family-body;
     font-weight: $font-weight-regular;
     color: $color-stone-900;
-    background-color: $color-stone-100;
+
+    @media (min-width: 768px) {
+        background-color: $color-stone-100;
+    }
 
     * {
         font-family: inherit;
