@@ -1,6 +1,5 @@
 // Layout
-$breakpoint-mobile: 375px;
-$breakpoint-desktop: 1440px;
+$breakpoint-desktop: 48rem;
 
 // Colors
 $color-white: hsl(0, 0%, 100%);
@@ -52,7 +51,7 @@ body {
     font-weight: $font-weight-regular;
     color: $color-stone-900;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-desktop) {
         background-color: $color-stone-100;
     }
 }
@@ -63,10 +62,22 @@ p {
     text-wrap: auto;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .wrapper {
     background-color: $color-white;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-desktop) {
         $padding: 2.6;
 
         max-width: 740px;
@@ -80,7 +91,7 @@ p {
     width: 100%;
     height: auto;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-desktop) {
         width: 100%;
         height: auto;
         border-radius: 1rem;
@@ -93,7 +104,7 @@ p {
     flex-direction: column;
     // gap: 1.5rem;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-desktop) {
         padding: 2rem 0 0;
     }
 }
@@ -108,7 +119,7 @@ p {
         line-height: 2.125rem;
         text-box-trim: trim-both;
 
-        @media (min-width: 768px) {
+        @media (min-width: $breakpoint-desktop) {
             font-size: 2.5rem;
             line-height: 2.5rem;
             letter-spacing: 0.1px;
@@ -126,7 +137,7 @@ p {
         color: $color-brown-800;
         margin-bottom: 1rem;
 
-        @media (min-width: 768px) {
+        @media (min-width: $breakpoint-desktop) {
             margin-bottom: 1.1rem;
         }
     }
@@ -135,7 +146,7 @@ p {
 .title {
     margin-bottom: 1.4rem;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-desktop) {
         margin-bottom: 1rem;
     }
 }
@@ -150,7 +161,7 @@ p {
     border-radius: 0.5rem;
     margin-bottom: 1.9rem;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-desktop) {
         padding: 1.6rem 1.8rem;
         letter-spacing: 0.2px;
     }
@@ -203,7 +214,7 @@ hr {
 ol {
     padding-left: 0rem;
     list-style-position: inside;
-    list-style: none;
+    list-style-type: none;
     letter-spacing: 0.05px;
     counter-reset: item;
 
@@ -226,7 +237,10 @@ ol {
     }
 }
 
-table {
+.table {
+    border-spacing: 0;
+    border-collapse: collapse;
+
     th,
     td {
         padding: 0.68rem 2rem;
@@ -242,7 +256,7 @@ table {
         font-weight: $font-weight-bold;
         color: $color-brown-800;
 
-        @media (min-width: 768px) {
+        @media (min-width: $breakpoint-desktop) {
             padding-left: 0.5rem;
         }
     }
@@ -250,18 +264,6 @@ table {
     tr + tr td,
     tr + tr th {
         border-top: 1px solid $color-stone-150;
-    }
-}
-
-.fw {
-    &--regular {
-        font-weight: $font-weight-regular;
-    }
-    &--semi-bold {
-        font-weight: $font-weight-semi-bold;
-    }
-    &--bold {
-        font-weight: $font-weight-bold;
     }
 }
 
@@ -275,28 +277,7 @@ table {
 }
 
 .color {
-    &--stone-100 {
-        color: $color-stone-100;
-    }
-    &--stone-150 {
-        color: $color-stone-150;
-    }
     &--stone-600 {
         color: $color-stone-600;
-    }
-    &--stone-900 {
-        color: $color-stone-900;
-    }
-    &--rose-800 {
-        color: $color-rose-800;
-    }
-    &--rose-50 {
-        color: $color-rose-50;
-    }
-}
-
-.bg {
-    &--brown-800 {
-        background-color: $color-brown-800;
     }
 }
