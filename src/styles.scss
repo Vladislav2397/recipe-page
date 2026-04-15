@@ -20,9 +20,9 @@ $font-size-body: 16px;
 $font-family-heading: 'Young Serif', serif;
 $font-family-body: 'Outfit', sans-serif;
 
-$font-weight-regular: 400;
-$font-weight-semi-bold: 600;
-$font-weight-bold: 700;
+$font-weight-regular: normal;
+$font-weight-semi-bold: medium;
+$font-weight-bold: bold;
 
 @forward 'reset.scss';
 
@@ -78,11 +78,9 @@ p {
     background-color: $color-white;
 
     @media (min-width: $breakpoint-desktop) {
-        $padding: 2.6;
-
-        max-width: 740px;
+        max-width: 46.25rem;
         margin: 7.6rem auto;
-        padding: $padding * 1rem;
+        padding: 2.6rem;
         border-radius: 1.8rem;
     }
 }
