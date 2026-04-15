@@ -9,6 +9,6 @@
     "printWidth": 80,
     "tabWidth": 4,
     "singleAttributePerLine": true,
-    "htmlWhitespaceSensitivity": "ignore",
+    "htmlWhitespaceSensitivity": "strict",
     "plugins": ["@prettier/plugin-pug"]
 }

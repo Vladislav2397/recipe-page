@@ -38,6 +38,7 @@ $font-weight-bold: 700;
 @font-face {
     font-family: 'Outfit';
     src: url('./fonts/outfit/Outfit-VariableFont_wght.ttf') format('truetype');
+    font-weight: $font-weight-regular;
     font-optical-sizing: auto;
     font-style: normal;
 }
@@ -53,10 +54,6 @@ body {
 
     @media (min-width: 768px) {
         background-color: $color-stone-100;
-    }
-
-    * {
-        font-family: inherit;
     }
 }
 
@@ -158,14 +155,16 @@ p {
         letter-spacing: 0.2px;
     }
 
-    h3 {
+    h2 {
         color: $color-rose-800;
         font-size: 1.2rem;
+        font-weight: $font-weight-bold;
         margin-bottom: 0.7rem;
+        letter-spacing: 0.6px;
     }
 
     li + li {
-        margin-top: 0.45rem;
+        margin-top: 0.48rem;
     }
 }
 
@@ -206,14 +205,16 @@ ol {
     list-style-position: inside;
     list-style: none;
     letter-spacing: 0.05px;
+    counter-reset: item;
 
     li {
+        counter-increment: item;
         position: relative;
         padding-left: 2.5rem;
     }
 
     li::before {
-        content: counter(list-item) '.';
+        content: counter(item) '.';
         display: block;
         position: absolute;
         top: 0;
@@ -226,25 +227,28 @@ ol {
 }
 
 table {
+    th,
     td {
         padding: 0.68rem 2rem;
         width: 50%;
+    }
 
-        &:first-child {
-            padding-right: 0;
-        }
-        &:last-child {
-            padding-left: 1rem;
-            font-weight: $font-weight-bold;
-            color: $color-brown-800;
+    th {
+        text-align: left;
+        padding-right: 0;
+    }
+    td {
+        padding-left: 1rem;
+        font-weight: $font-weight-bold;
+        color: $color-brown-800;
 
-            @media (min-width: 768px) {
-                padding-left: 0.5rem;
-            }
+        @media (min-width: 768px) {
+            padding-left: 0.5rem;
         }
     }
 
-    tr + tr td {
+    tr + tr td,
+    tr + tr th {
         border-top: 1px solid $color-stone-150;
     }
 }
